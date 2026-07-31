@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UnPause — Migraine Relief Without Shutting Down</title>
+  <meta name="description" content="UnPause your day. 360° cold & warm therapy migraine cap with slide-up eye mask. Drug-free relief for migraines, tension, and stress." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ocean: #4EB3C4;
+      --ocean-deep: #2A8FA0;
+      --coral: #F4A5A0;
+      --coral-deep: #E8877F;
+      --bg: #FAFBFC;
+      --bg-gradient: linear-gradient(180deg, #F0F7FA 0%, #FAFBFC 40%, #FFFFFF 100%);
+      --text: #1A2332;
+      --text-muted: #5C6B7A;
+      --surface: #FFFFFF;
+      --success: #2D9B83;
+      --shadow: 0 4px 24px rgba(26, 35, 50, 0.06);
+      --radius: 16px;
+      --radius-lg: 24px;
+      --space: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg-gradient);
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--ocean-deep); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(1120px, 100% - 32px);
+      margin-inline: auto;
+    }
+
+    .lp-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(26, 35, 50, 0.06);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .logo {
+      font-family: "Fraunces", "DM Sans", serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--ocean-deep); }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--text-muted); }
+    .nav-links a:hover { color: var(--ocean-deep); text-decoration: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--ocean);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--ocean-deep); color: #fff; }
+    .btn-sm { padding: 10px 20px; font-size: 0.875rem; }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero .sub {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .stars {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+    .stars strong { color: var(--success); }
+    .hero-media {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 16 / 9;
+      background: #E8F4F7;
+    }
+    .hero-media picture,
+    .hero-media img { height: 100%; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-title {
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      text-align: center;
+      margin: 0 0 40px;
+    }
+
+    /* Agitate */
+    .agitate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .pain-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border-left: 3px solid var(--coral);
+    }
+    .pain-card .icon-wrap {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .pain-card h3 {
+      font-size: 1rem;
+      margin: 0 0 8px;
+    }
+    .pain-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Solution */
+    .solution-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .before-after {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .ba-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #EEF2F5;
+    }
+    .ba-label {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .solution-copy h2 {
+      font-family: "Fraunces", serif;
+      font-size: 1.75rem;
+      margin: 0 0 12px;
+    }
+    .solution-copy p { color: var(--text-muted); margin: 0 0 20px; }
+
+    /* How it works */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .step {
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 12px;
+      background: var(--ocean);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .step h3 { font-size: 1rem; margin: 0 0 8px; }
+    .step p { font-size: 0.875rem; color: var(--text-muted); margin: 0; }
+    .step-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .step-wide {
+      margin-top: 40px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 16 / 9;
+      background: #E8F4F7;
+    }
+
+    /* Proof */
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .review-card {
+      background: var(--surface);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .review-stars { color: var(--success); font-size: 0.9rem; margin-bottom: 8px; }
+    .review-card blockquote {
+      margin: 0;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--text);
+    }
+    .review-card cite {
+      display: block;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: normal;
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item {
+      background: var(--surface);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .faq-item summary {
+      padding: 20px 24px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; color: var(--ocean); font-size: 1.25rem; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p {
+      padding: 0 24px 20px;
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      background: linear-gradient(135deg, #F0F7FA 0%, #FFFFFF 50%, #FDF0EE 100%);
+      border-radius: var(--radius-lg);
+      padding: 48px 32px;
+      text-align: center;
+    }
+    .final-cta h2 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      margin: 0 0 12px;
+    }
+    .final-cta p { color: var(--text-muted); margin: 0 0 24px; }
+    .product-shot {
+      max-width: 640px;
+      margin: 0 auto 32px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .color-picker {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .color-swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .color-swatch.active { border-color: var(--text); }
+    .color-swatch.ocean { background: var(--ocean); }
+    .color-swatch.coral { background: var(--coral); }
+    .guarantee {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid rgba(26, 35, 50, 0.08);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .mobile-nav-toggle { display: none; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-nav-toggle {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 1.25rem;
+        cursor: pointer;
+      }
+      .hero-grid,
+      .solution-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-media { aspect-ratio: 4 / 5; order: -1; }
+      .hero-media .lp-img { object-position: center 30%; }
+      .agitate-grid,
+      .steps,
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+      .before-after { grid-template-columns: 1fr; }
+      section { padding: 48px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Un<span>Pause</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#how">How it Works</a>
+        <a href="#proof">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#buy" class="btn btn-primary btn-sm">Try Risk-Free</a>
+      </nav>
+      <button class="mobile-nav-toggle" aria-label="Menu" type="button">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Migraine hit.<br>Life didn't wait.</h1>
+          <p class="sub">UnPause your day — 360° cold &amp; warm therapy with a slide-up eye mask. Drug-free relief without shutting your life down.</p>
+          <a href="#buy" class="btn btn-primary">Try UnPause Risk-Free</a>
+          <div class="stars">
+            <strong>★★★★★ 4.6</strong>
+            <span>· Drug-free · FSA/HSA eligible</span>
+          </div>
+        </div>
+        <div class="hero-media">
+          <picture>
+            <source media="(max-width: 768px)" srcset="assets/hero-mobile.png" />
+            <img class="lp-img hero-img" src="assets/hero-desktop.png" alt="Woman wearing UnPause migraine cap with eye mask slid up, relaxing on sofa" width="1200" height="675" />
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="agitate" id="pain">
+      <div class="container">
+        <h2 class="section-title">Sound familiar?</h2>
+        <div class="agitate-grid">
+          <article class="pain-card">
+            <div class="icon-wrap">
+              <img class="lp-img" src="assets/icon-light.png" alt="" width="64" height="64" />
+            </div>
+            <h3>Light hurts</h3>
+            <p>"When light hits with the power of a thousand suns."</p>
+          </article>
+          <article class="pain-card">
+            <div class="icon-wrap">
+              <img class="lp-img" src="assets/icon-darkroom.png" alt="" width="64" height="64" />
+            </div>
+            <h3>Stuck in the dark</h3>
+            <p>Dark room while kids, work, and life still need you.</p>
+          </article>
+          <article class="pain-card">
+            <div class="icon-wrap">
+              <img class="lp-img" src="assets/icon-smell.png" alt="" width="64" height="64" />
+            </div>
+            <h3>Another smelly cap</h3>
+            <p>Plastic odor that triggers more than it helps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="solution">
+      <div class="container solution-grid">
+        <div class="before-after-wrap">
+          <div class="before-after">
+            <div>
+              <div class="ba-card">
+                <img class="lp-img" src="assets/solution-before.png" alt="Frozen peas and separate sleep mask — old headache routine" width="400" height="500" />
+              </div>
+              <p class="ba-label">Before</p>
+            </div>
+            <div>
+              <div class="ba-card">
+                <img class="lp-img" src="assets/solution-after.png" alt="Woman working with UnPause cap, mask up" width="400" height="500" />
+              </div>
+              <p class="ba-label">After — UnPause</p>
+            </div>
+          </div>
+        </div>
+        <div class="solution-copy">
+          <h2>One cap. Cold + compression. Your darkness, on demand.</h2>
+          <p>Stop juggling frozen peas, a sleep mask, and a stiff ice pack. UnPause wraps your head in soothing cold or warm therapy — then lets you slide the mask up to keep living, or down to disappear.</p>
+          <a href="#buy" class="btn btn-primary">UnPause Your Day</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-icon">
+              <img class="lp-img" src="assets/icon-freezer.png" alt="" width="56" height="56" />
+            </div>
+            <div class="step-num">1</div>
+            <h3>Chill</h3>
+            <p>Store in freezer 2–4 hours. Microwave-safe for warm therapy too.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Pull on</h3>
+            <p>360° gel wrap hugs temples, forehead, and skull. Stays put — no slipping.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Slide</h3>
+            <p>Mask <strong>up</strong> to work, read, parent. <strong>Down</strong> for blackout rest.</p>
+          </div>
+        </div>
+        <div class="step-wide">
+          <img class="lp-img" src="assets/how-slide-comparison.png" alt="UnPause cap: mask down for rest vs mask up for laptop focus" width="1200" height="675" />
+        </div>
+      </div>
+    </section>
+
+    <section class="proof" id="proof">
+      <div class="container">
+        <h2 class="section-title">Real relief, real reviews</h2>
+        <div class="review-grid">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <blockquote>"The slide-up eye mask is so cool. Not to mention, actually obsessed — game changer for chronic migraines."</blockquote>
+            <cite>— Verified buyer</cite>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <blockquote>"Freezing cold and compression combined knocks headaches out. Compression helps it stay in place."</blockquote>
+            <cite>— Verified buyer</cite>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <blockquote>"I can try and work with the mask on! Migraines last 10–14 days — this is awesome relief."</blockquote>
+            <cite>— Verified buyer</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <h2 class="section-title">Questions? Answered.</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Will it stay cold long enough?</summary>
+            <p>Freezer-fresh cold lasts ~15–20 minutes intense, then 30–40 minutes gentle cool. Many users keep a second cap in rotation for severe flares.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Will it fit my head?</summary>
+            <p>Flexible one-size design gently contours most head shapes — snug without crushing pressure. Fits both smaller and larger heads.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I use it warm too?</summary>
+            <p>Yes. Microwave in short intervals for tension, sinus pressure, and evening wind-down. Same cap, two therapies.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="buy">
+      <div class="container">
+        <div class="final-cta">
+          <h2>Try UnPause Risk-Free</h2>
+          <p>60-day money-back guarantee. Soft on skin. Tough on headaches.</p>
+          <div class="product-shot">
+            <img class="lp-img" src="assets/cta-products.png" alt="UnPause migraine caps in Ocean Breeze and Coral Pink with gift boxes" width="640" height="800" />
+          </div>
+          <div class="color-picker" role="group" aria-label="Choose color">
+            <button type="button" class="color-swatch ocean active" aria-label="Ocean Breeze" title="Ocean Breeze"></button>
+            <button type="button" class="color-swatch coral" aria-label="Coral Pink" title="Coral Pink"></button>
+          </div>
+          <a href="#buy" class="btn btn-primary">Add to Cart — $39.95</a>
+          <div class="guarantee">✓ 60-day money-back guarantee · Ships fast</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="logo" style="margin-bottom: 8px;">UnPause</p>
+      <p>Statements have not been evaluated by the FDA. UnPause is a wellness product, not a medical device, and is not intended to diagnose, treat, cure, or prevent any disease.</p>
+      <p style="margin-top: 16px;">© 2026 UnPause</p>
+    </div>
+  </footer>
+</body>
+</html>
